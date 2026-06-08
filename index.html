@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bacteriologia — Resumo Completo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #1e2330;
+    --text: #e8eaf0;
+    --muted: #7a82a0;
+    --star: #ffd166;
+    --star-bg: rgba(255,209,102,0.12);
+
+    /* Organism colors */
+    --vibrio: #06d6a0;
+    --campy: #4cc9f0;
+    --hpylori: #f77f00;
+    --pseudo: #48cae4;
+    --klebsi: #e040fb;
+    --neimening: #ff4d6d;
+    --neigonoR: #c77dff;
+    --salmon: #ff6b35;
+    --shigella: #a855f7;
+    --haemo: #38bdf8;
+    --bordet: #34d399;
+    --yersinia: #818cf8;
+    --leptospira: #4ade80;
+    --treponema: #fb7185;
+    --comparativo: #f59e0b;
+    --proteus: #a78bfa;
+    --legion: #67e8f9;
+    --vagino: #f472b6;
+    --fuso: #ff6b6b;
+    --serratia: #ff4b4b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0f1923 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(6,214,160,0.08), transparent);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--vibrio);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--vibrio); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    padding: 14px 24px;
+    background: var(--star-bg);
+    border-bottom: 1px solid rgba(255,209,102,0.2);
+    font-size: 13px;
+    color: var(--star);
+    font-weight: 600;
+  }
+  .star-icon { font-size: 16px; }
+
+  /* ── TOC ── */
+  .toc {
+    padding: 32px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc-item:hover { background: var(--surface2); border-color: var(--border); }
+  .toc-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content { padding: 0 0 80px; }
+
+  /* ── SECTION ── */
+  .section {
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 20px;
+  }
+  .section-header {
+    padding: 32px 40px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding-top: 6px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    padding-bottom: 20px;
+    border-bottom: 2px solid;
+    flex: 1;
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin-top: 1px;
+  }
+  .card {
+    background: var(--surface);
+    padding: 22px 28px;
+  }
+  .card-full {
+    grid-column: 1 / -1;
+  }
+  .card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card ul li {
+    padding-left: 14px;
+    position: relative;
+    font-size: 14px;
+  }
+  .card ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* Star items */
+  .star {
+    background: var(--star-bg);
+    border-radius: 4px;
+    padding: 3px 7px 3px 22px;
+    position: relative;
+    font-weight: 600;
+    color: #fff;
+  }
+  .star::before { content: '★'; color: var(--star); left: 4px; }
+
+  /* Sequence / pathway */
+  .pathway {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--star);
+  }
+  .pathway span { color: var(--muted); }
+
+  /* Table */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 0;
+  }
+  .comp-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table .row-label {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Alert box */
+  .alert {
+    margin: 0;
+    padding: 14px 20px;
+    border-left: 3px solid var(--star);
+    background: var(--star-bg);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--star);
+  }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .hero, .toc, .section-header { padding-left: 20px; padding-right: 20px; }
+    .card { padding: 18px 20px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Microbiologia Médica · Resumo Completo</div>
+  <h1>Bacteriologia<br><span>Clínica & Diagnóstico</span></h1>
+  <div class="hero-sub">20 patógenos · Morfologia · Virulência · Clínica · Tratamento</div>
+</div>
+
+<div class="legend">
+  <span class="star-icon">★</span>
+  Itens marcados com estrela = alta frequência em provas / dados mais importantes
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>Índice</h2>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-dot" style="background:var(--vibrio)"></span>01 · Vibrio cholerae</a>
+    <a href="#s02" class="toc-item"><span class="toc-dot" style="background:var(--campy)"></span>02 · Campylobacter jejuni</a>
+    <a href="#s03" class="toc-item"><span class="toc-dot" style="background:var(--hpylori)"></span>03 · Helicobacter pylori</a>
+    <a href="#s04" class="toc-item"><span class="toc-dot" style="background:var(--pseudo)"></span>04 · Pseudomonas aeruginosa</a>
+    <a href="#s05" class="toc-item"><span class="toc-dot" style="background:var(--klebsi)"></span>05 · Klebsiella pneumoniae</a>
+    <a href="#s06" class="toc-item"><span class="toc-dot" style="background:var(--neimening)"></span>06 · Neisseria meningitidis</a>
+    <a href="#s07" class="toc-item"><span class="toc-dot" style="background:var(--neigonoR)"></span>07 · Neisseria gonorrhoeae</a>
+    <a href="#s08" class="toc-item"><span class="toc-dot" style="background:var(--salmon)"></span>08 · Salmonella</a>
+    <a href="#s09" class="toc-item"><span class="toc-dot" style="background:var(--shigella)"></span>09 · Shigella</a>
+    <a href="#s10" class="toc-item"><span class="toc-dot" style="background:var(--haemo)"></span>10 · Haemophilus influenzae</a>
+    <a href="#s11" class="toc-item"><span class="toc-dot" style="background:var(--bordet)"></span>11 · Bordetella pertussis</a>
+    <a href="#s12" class="toc-item"><span class="toc-dot" style="background:var(--yersinia)"></span>12 · Yersinia pestis</a>
+    <a href="#s13" class="toc-item"><span class="toc-dot" style="background:var(--leptospira)"></span>13 · Leptospira</a>
+    <a href="#s14" class="toc-item"><span class="toc-dot" style="background:var(--treponema)"></span>14 · Treponema pallidum</a>
+    <a href="#s15" class="toc-item"><span class="toc-dot" style="background:var(--comparativo)"></span>15 · DST Ulcerativas — Comparativo</a>
+    <a href="#s16" class="toc-item"><span class="toc-dot" style="background:var(--proteus)"></span>16 · Proteus mirabilis</a>
+    <a href="#s17" class="toc-item"><span class="toc-dot" style="background:var(--legion)"></span>17 · Legionella</a>
+    <a href="#s18" class="toc-item"><span class="toc-dot" style="background:var(--vagino)"></span>18 · Vaginose Bacteriana</a>
+    <a href="#s19" class="toc-item"><span class="toc-dot" style="background:var(--fuso)"></span>19 · Fusobacterium necrophorum</a>
+    <a href="#s20" class="toc-item"><span class="toc-dot" style="background:var(--serratia)"></span>20 · Serratia marcescens</a>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════ 01 VIBRIO ══ -->
+<div class="section" id="s01">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-title" style="color:var(--vibrio); border-color:var(--vibrio)">Vibrio cholerae — Quadro clínico e diagnóstico</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--vibrio)">Quadro Clínico</h3>
+      <ul>
+        <li>Incubação: horas – 5 dias</li>
+        <li class="star">Diarréia aquosa maciça <em>'água de arroz'</em> (brancuzca, SEM sangue, SEM moco)</li>
+        <li>SEM febre · SEM tenesmo · SEM dor abdominal importante</li>
+        <li>Vômitos ocasionais, sede intensa, debilidade progressiva</li>
+        <li class="star">Perda hídrica: até 1 L/hora → choque hipovolêmico</li>
+        <li>Desidratação grave: mucosas secas, olhos fundos, hipotensão, taquicardia</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--vibrio)">Diagnóstico e Tratamento</h3>
+      <ul>
+        <li>Microscopia campo escuro: mobilidade em <em>'cardume de peixes'</em></li>
+        <li class="star">Tratamento 1ª linha: reidratação oral (SRO) ou IV (Ringer lactato)</li>
+        <li>Antibiótico (adjuvante): doxiciclina 300 mg VO dose única (adultos)</li>
+        <li>Alternativas: azitromicina (crianças), ciprofloxacino</li>
+      </ul>
+    </div>
+    <div class="card card-full">
+      <h3 style="color:var(--star)">⚠ Complicações (exame frequente)</h3>
+      <ul>
+        <li class="star">Choque hipovolêmico — principal complicação sem tratamento</li>
+        <li>Acidose metabólica hipoclorêmica</li>
+        <li>Hipopotassemia → arritmias cardíacas</li>
+        <li>Insuficiência renal aguda pré-renal</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 02 CAMPY ══ -->
+<div class="section" id="s02">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title" style="color:var(--campy); border-color:var(--campy)">Campylobacter jejuni — Microbiologia & Clínica</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--campy)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo em forma de <em>'S'</em> / asa de gaivota</li>
+        <li>Flagelos polares (uni- ou bipolares)</li>
+        <li>Microaerófilo: 5% O₂, 10% CO₂</li>
+        <li>Termófilo: temperatura ótima 42°C</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--campy)">Fatores de Virulência</h3>
+      <ul>
+        <li>CDT (toxina letal citodistendedora)</li>
+        <li class="star">LOS (lipooligossacarídeo) → mimetismo molecular</li>
+        <li>Flagelos: essenciais para colonização</li>
+        <li>Invasinas: penetração mucosa intestinal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--campy)">Reservatório e Transmissão</h3>
+      <ul>
+        <li class="star">Aves (frango): reservatório principal</li>
+        <li>Bovinos, suínos, animais domésticos</li>
+        <li>Alimentos crus/subcocidos</li>
+        <li>Água não tratada — SEM transmissão pessoa-pessoa</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--campy)">Gastroenterite (autolimitada)</h3>
+      <ul>
+        <li>Incubação: 1–7 dias (média 3 dias)</li>
+        <li>Pródromos: febre, cefaléia, mialgia</li>
+        <li>Diarréia aquosa → hemorrágica em alguns</li>
+        <li>Dor abdominal tipo cólica intensa</li>
+        <li>Tenesmo, náuseas, vômitos</li>
+        <li>Duração: 5–10 dias</li>
+        <li>Pode simular apendicite aguda</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Síndrome de Guillain-Barré (SGB)</h3>
+      <ul>
+        <li>Complicação pós-infecciosa (~1:1000 casos)</li>
+        <li class="star">Mecanismo: mimetismo molecular</li>
+        <li>LOS de C. jejuni imita gangliosídeos GM1/GD1a do SNP</li>
+        <li>Anticorpos anti-LOS → ataque a gangliosídeos da mielina</li>
+        <li>Início: 1–6 semanas após infecção GI</li>
+        <li>Clínica: debilidade ascendente, arreflexia, paralisia</li>
+        <li>Tratamento: IVIG ou plasmaférese + suporte respiratório</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 03 H PYLORI ══ -->
+<div class="section" id="s03">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title" style="color:var(--hpylori); border-color:var(--hpylori)">Helicobacter pylori — Microbiologia & Doenças</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--hpylori)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo espiralado (hélice)</li>
+        <li>Flagelos polares múltiplos (3–7)</li>
+        <li>Microaerófilo, não esporulado</li>
+        <li class="star">Urease-positivo — essencial para sobrevivência</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--hpylori)">Mecanismo de Sobrevivência em pH Ácido</h3>
+      <ul>
+        <li class="star">Produz UREASE → ureia → NH₃ + CO₂ (neutraliza ácido local)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--hpylori)">Fatores de Virulência</h3>
+      <ul>
+        <li class="star">CagA (citotoxina A): carcinogênese</li>
+        <li>VacA: citotoxina vacuolizante</li>
+        <li>BabA: adesina ao Ag Lewis b</li>
+        <li>OipA: inflamação IL-8</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--hpylori)">Diagnóstico</h3>
+      <ul>
+        <li>Biópsia: test rápido de urease (mais rápido)</li>
+        <li class="star">Test respiratório ¹³C-ureia — controle de cura</li>
+        <li>Antígeno fecal: triagem e pós-tratamento</li>
+      </ul>
+    </div>
+    <div class="card card-full">
+      <h3 style="color:var(--hpylori)">Doenças Associadas</h3>
+      <ul>
+        <li>Gastrite crônica ativa (mais frequente)</li>
+        <li class="star">Úlcera duodenal (90% HP+) · Úlcera gástrica (70% HP+)</li>
+        <li class="star">Adenocarcinoma gástrico</li>
+        <li>Linfoma MALT</li>
+      </ul>
+      <div class="pathway">
+        HP → Gastrite crônica <span>→</span> Gastrite atrófica <span>→</span> Metaplasia intestinal <span>→</span> Displasia <span>→</span> ★ Adenocarcinoma
+      </div>
+    </div>
+    <div class="card card-full">
+      <h3 style="color:var(--hpylori)">Tratamento (Terapia Tripla — 14 dias)</h3>
+      <ul>
+        <li>IBP (omeprazol/esomeprazol) + amoxicilina 1g + claritromicina 500 mg</li>
+        <li>Quádrupla (resistência): IBP + bismuto + metronidazol + tetraciclina</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 04 PSEUDO ══ -->
+<div class="section" id="s04">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-title" style="color:var(--pseudo); border-color:var(--pseudo)">Pseudomonas aeruginosa — Microbiologia & Clínica</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--pseudo)">Morfologia e Pigmentos</h3>
+      <ul>
+        <li>Bacilo Gram-negativo reto/levemente curvo</li>
+        <li>Flagelo polar único — aeróbio estrito</li>
+        <li class="star">Pioverdina (fluorescente) + PIOCIANINA (azul-verde)</li>
+        <li>Odor dulçon característico (trimetil-amina)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Biofilme (Biofilm) — FC</h3>
+      <ul>
+        <li class="star">Principal fator de patogenicidade na fibrose cística</li>
+        <li>Protege de fagocitose</li>
+        <li>Forma mucóide irreversível na fibrose cística</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--pseudo)">Toxinas e Enzimas</h3>
+      <ul>
+        <li>Exotoxina A: inibe síntese proteica (EF-2)</li>
+        <li>Elastase (LasB): destrói tecido elástico</li>
+        <li>Fosfolipase C: dano membrana celular</li>
+        <li>Piocianina: dano oxidativo ciliar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--pseudo)">Imunodeprimidos / Nosocomial</h3>
+      <ul>
+        <li class="star">Pneumonia nosocomial (VAP): esputo verde</li>
+        <li class="star">Bacteremia/sepse em neutropênicos</li>
+        <li class="star">Infecções de queimaduras: exsudato azul-verde</li>
+        <li>Fibrose cística: colonização crônica (biofilme mucóide)</li>
+        <li>ITU associada a cateter</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--pseudo)">Comunidade / Hóspede Sano</h3>
+      <ul>
+        <li class="star">Otite externa maligna (diabéticos)</li>
+        <li>Foliculite 'de banheira de hidromassagem'</li>
+        <li>Infecção de córnea (lentes de contato)</li>
+        <li>Endocardite em UDIV</li>
+        <li>Osteomielite por punção plantar</li>
+        <li>Infecção de ferida cirúrgica</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 05 KLEBSI ══ -->
+<div class="section" id="s05">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-title" style="color:var(--klebsi); border-color:var(--klebsi)">Klebsiella pneumoniae — Microbiologia</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--klebsi)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo</li>
+        <li class="star">IMÓVEL — diferença de E. coli e Salmonella</li>
+        <li>Cápsula prominente (polissacarídeo)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--klebsi)">K. pneumoniae vs E. coli</h3>
+      <ul>
+        <li>K. pneumoniae: IMÓVEL + encapsulada</li>
+        <li>E. coli: MÓVEL + menos encapsulada</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--klebsi)">Resistência (ESKAPE)</h3>
+      <ul>
+        <li class="star">KPC (K. pneumoniae carbapenemase)</li>
+        <li>ESBL (β-lactamase de espectro estendido)</li>
+        <li>Ceftazidima-avibactam: opção para KPC</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--klebsi)">Fatores de Virulência</h3>
+      <ul>
+        <li class="star">Cápsula: antifagocítica — principal</li>
+        <li>Sideróforos: captação de ferro</li>
+        <li>Fímbrias tipo 1 e 3</li>
+        <li>Colite hemorrágica: K. oxytoca → tilivalina</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 06 N MENING ══ -->
+<div class="section" id="s06">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <div class="section-title" style="color:var(--neimening); border-color:var(--neimening)">Neisseria meningitidis</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--neimening)">Morfologia</h3>
+      <ul>
+        <li class="star">Diplococos Gram-negativos</li>
+        <li>Forma <em>'grão de café'</em></li>
+        <li>Cápsula polissacarídea (sorogrupos A,B,C,Y,W135)</li>
+        <li>Aeróbio, 37°C</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neimening)">Mecanismo do Choque Séptico</h3>
+      <ul>
+        <li class="star">LOS (lipooligossacarídeo)</li>
+        <li>TNF-α, IL-1, IL-6 em excesso → cascata inflamatória</li>
+        <li>CID (coagulação intravascular disseminada)</li>
+        <li>Sd. Waterhouse-Friderichsen: hemorragia suprarrenal bilateral</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neimening)">Sorogrupos e Vacinas</h3>
+      <ul>
+        <li>Tetravalente: A, C, Y, W135 (NÃO inclui B)</li>
+        <li>Sorogrupo B difícil: mimetiza Ag do SNC</li>
+        <li>Sorogrupo C: mais frequente no Brasil/Paraguai</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Quimioprofilaxia de Contatos</h3>
+      <ul>
+        <li>Rifampicina 2x/dia × 2 dias</li>
+        <li>Ciprofloxacino 500 mg VO dose única (adultos)</li>
+        <li>Ceftriaxona 125 mg IM dose única (grávidas)</li>
+        <li>Objetivo: eliminar portação nasofaríngea</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neimening)">Meningite Meningocócica</h3>
+      <ul>
+        <li>Tríade: febre + cefaléia + rigidez de nuca</li>
+        <li>Fotofobia, fonofobia</li>
+        <li>Sinais de Kernig e Brudzinski +</li>
+        <li>Fontanela abombada (lactentes)</li>
+        <li>LCR: turvo, >1000 leucócitos (90% PMN), glicose ↓</li>
+        <li>Início: 12–24 h de evolução</li>
+        <li>Antibiótico: penicilina G ou ceftriaxona IV IMEDIATO</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neimening)">Meningococemia Fulminante</h3>
+      <ul>
+        <li class="star">Petéquias → púrpura fulminante</li>
+        <li>Hipotensão refratária</li>
+        <li>CID: coagulopatia intravascular disseminada</li>
+        <li>Sd. Waterhouse-Friderichsen:</li>
+        <li>→ Hemorragia bilateral adrenal</li>
+        <li>→ Insuficiência adrenal aguda</li>
+        <li>→ Mortalidade >50% sem tratamento</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 07 N GONORR ══ -->
+<div class="section" id="s07">
+  <div class="section-header">
+    <div class="section-number">07</div>
+    <div class="section-title" style="color:var(--neigonoR); border-color:var(--neigonoR)">Neisseria gonorrhoeae</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--neigonoR)">Morfologia e Tinção</h3>
+      <ul>
+        <li class="star">Diplococos Gram-negativos INTRACELULARES</li>
+        <li>Dentro de PMN no frotis uretral</li>
+        <li>SEM cápsula definida (diferente de meningococo)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Principal Fator de Virulência</h3>
+      <ul>
+        <li class="star">PILI (fímbrias tipo IV) → adesão inicial ao epitélio</li>
+        <li>Variação antigênica: escapa resposta imune</li>
+        <li>NB: NÃO é a cápsula (diferença de meningococo)</li>
+        <li>Proteínas Opa: invasão celular; IgA protease</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neigonoR)">Diagnóstico</h3>
+      <ul>
+        <li>Frotis uretral (homens): diplococos Gram-neg intracelulares</li>
+        <li>Sensibilidade 95% em homens sintomáticos</li>
+        <li>Cultivo Thayer-Martin: gold standard</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--neigonoR)">Tratamento</h3>
+      <ul>
+        <li class="star">1ª linha: ceftriaxona 500 mg IM dose única</li>
+        <li>Co-tratar Chlamydia: azitromicina 1g VO</li>
+        <li>NÃO penicilina (resistência plasmídica)</li>
+        <li>NÃO quinolonas (resistência >25% em muitas regiões)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 08 SALMONELLA ══ -->
+<div class="section" id="s08">
+  <div class="section-header">
+    <div class="section-number">08</div>
+    <div class="section-title" style="color:var(--salmon); border-color:var(--salmon)">Salmonella — Febre Tifoide vs Gastroenterite</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--salmon)">Febre Tifoide (S. Typhi)</h3>
+      <ul>
+        <li>Incubação: 7–21 dias</li>
+        <li>Febre progressiva + cefaléia + mal-estar</li>
+        <li class="star">Bradicardia relativa</li>
+        <li class="star">Roséola tifoide: manchas rosadas no tronco</li>
+        <li>Dor abdominal, esplenomegalia</li>
+        <li>Complicações: perfuração do íleo ★, hemorragia</li>
+        <li>Diagnóstico: hemocultivo (1ª semana)</li>
+        <li>Reservatório: SOMENTE humano (portadores biliares)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--salmon)">Gastroenterite (S. Enteritidis)</h3>
+      <ul>
+        <li>Incubação: 6–48 horas</li>
+        <li>Diarréia aquosa → eventualmente hemorrágica</li>
+        <li>Febre 38–39°C, vômitos, cólicas</li>
+        <li>Duração: 3–7 dias (autolimitada)</li>
+        <li class="star">Fonte: ovos, aves, lácteos</li>
+        <li>Tratamento: suporte (ATB prolonga portador!)</li>
+        <li>Sorogrupo: S. Enteritidis / Typhimurium</li>
+        <li>Zoonose: aves, bovinos, suínos</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 09 SHIGELLA ══ -->
+<div class="section" id="s09">
+  <div class="section-header">
+    <div class="section-number">09</div>
+    <div class="section-title" style="color:var(--shigella); border-color:var(--shigella)">Shigella — Microbiologia e Clínica Bifásica</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--shigella)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo</li>
+        <li class="star">IMÓVEL — diferença de Salmonella</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--shigella)">Toxina Shiga (S. dysenteriae tipo 1)</h3>
+      <ul>
+        <li>Inibe síntese proteica (ARNr 28S)</li>
+        <li class="star">Causa SHU (síndrome hemolítico-urêmico)</li>
+        <li>TOXINA SHIGA: nome correto</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--shigella)">Fase 1 (0–72h): Enterotoxina</h3>
+      <ul>
+        <li>Diarréia AQUOSA volumosa</li>
+        <li>Cólicas abdominais, febre alta</li>
+        <li>Enterotoxina → hipersecreção</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Fase 2 (>72h): Invasão Mucosa</h3>
+      <ul>
+        <li>Diarréia HEMORRÁGICA com muco</li>
+        <li>Tenesmo retal intenso</li>
+        <li class="star">Fezes 'gelatina de framboesa'</li>
+        <li>15–20 evacuações/dia, proctite</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 10 HAEMO ══ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-number">10</div>
+    <div class="section-title" style="color:var(--haemo); border-color:var(--haemo)">Haemophilus influenzae — Microbiologia</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--haemo)">Morfologia</h3>
+      <ul>
+        <li>Cocobacilo Gram-negativo pleomórfico</li>
+        <li>Não esporulado</li>
+        <li>Cápsula tipo b (Hib): mais virulento</li>
+        <li>Não tipificável (NTHi): otite, sinusite</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--haemo)">Hib: Doença Invasiva</h3>
+      <ul>
+        <li class="star">Meningite bacteriana (pré-vacina): causa #1 em &lt;5 anos</li>
+        <li class="star">Epiglotite em 'cereja' — EMERGÊNCIA</li>
+        <li>Artrite séptica, celulite orbitária</li>
+        <li>Pneumonia lobar em imunodeprimidos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--haemo)">NTHi: Doença Não Invasiva</h3>
+      <ul>
+        <li>Otite média aguda (causa #1 em &lt;2 anos)</li>
+        <li>Sinusite bacteriana</li>
+        <li>Exacerbação bronquite em DPOC</li>
+        <li>Tratamento: amoxicilina-clavulanato</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 11 BORDETELLA ══ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-number">11</div>
+    <div class="section-title" style="color:var(--bordet); border-color:var(--bordet)">Bordetella pertussis — Microbiologia e Fases</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--bordet)">Morfologia</h3>
+      <ul>
+        <li>Cocobacilo Gram-negativo pequeno</li>
+        <li>Aeróbio estrito, imóvel</li>
+        <li>Cápsula e fímbrias presentes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--bordet)">Toxinas Principais</h3>
+      <ul>
+        <li>Toxina pertussis (PT): ativa adenilato ciclase → ↑AMPc</li>
+        <li>ACT (adenilato ciclase toxina): inibe fagócitos</li>
+        <li class="star">FHA (hemaglutinina filamentosa): adesão</li>
+        <li>TCF (fímbria): adesão ao epitélio ciliar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Fase Catarral (1–2 sem) — MAIS CONTAGIOSA</h3>
+      <ul>
+        <li>Rinorreia, coriza, tosse leve, febrícola</li>
+        <li>Indistinguível de resfriado comum</li>
+        <li class="star">MOMENTO DE MAIOR CONTAGIOSIDADE</li>
+        <li>Antibiótico nessa fase REDUZ contágio</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--bordet)">Fase Paroxística (2–6 sem)</h3>
+      <ul>
+        <li>Paroxismos de tosse + inspiratório (galo)</li>
+        <li class="star">Vômitos pós-tusígenos</li>
+        <li>Cianose, apnéia (grave em lactentes &lt;6 meses)</li>
+        <li class="star">ATB nessa fase NÃO melhora sintomas</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 12 YERSINIA ══ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-number">12</div>
+    <div class="section-title" style="color:var(--yersinia); border-color:var(--yersinia)">Yersinia pestis — Formas Clínicas</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--yersinia)">Peste Bubônica (mais comum)</h3>
+      <ul>
+        <li class="star">Vetor: pulga (Xenopsylla cheopis)</li>
+        <li>Bubão: gânglio inflamado/doloroso (inguinal, axilar)</li>
+        <li>Febre alta, calafrios, mialgia</li>
+        <li>Sem tratamento: 30–90% mortalidade</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--yersinia)">Peste Septicêmica</h3>
+      <ul>
+        <li>Bacteremia maciça (de bubônica não tratada)</li>
+        <li>CID: coagulação intravascular disseminada</li>
+        <li class="star">Necrose extremidades → coloração negruzca</li>
+        <li>Hipotensão grave, falência multiorgânica</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Peste Pneumônica PRIMÁRIA (AEROSSÓIS)</h3>
+      <ul>
+        <li class="star">TRANSMITIDA POR AEROSSÓIS</li>
+        <li>Pneumonia grave, progressiva, fatal em 24–72h</li>
+        <li>Sem tratamento: mortalidade ~100%</li>
+        <li>Potencial de bioterrorismo (CDC Agente A)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--yersinia)">Microbiologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo bipolar (aspecto de seguro)</li>
+        <li>Proteína F1: antifagocítica (a 37°C)</li>
+        <li>Sobrevive intracelularmente em macrófagos</li>
+        <li>Tratamento: estreptomicina IM ou gentamicina IV</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 13 LEPTOSPIRA ══ -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <div class="section-number">13</div>
+    <div class="section-title" style="color:var(--leptospira); border-color:var(--leptospira)">Leptospira — Clínica Bifásica</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--leptospira)">Fase Leptospirêmica (1ª semana)</h3>
+      <ul>
+        <li>Febre alta abrupta (39–40°C)</li>
+        <li>Cefaléia intensa</li>
+        <li class="star">Mialgias intensas em PANTURRILHAS</li>
+        <li>Conjuntivite sem exsudato</li>
+        <li>Bacteremia: leptospiras no sangue</li>
+        <li>Dura 4–7 dias → melhora transitória</li>
+        <li>Mecanismo mialgias: tropismo muscular + vasculite</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Fase Imunológica — Doença de Weil</h3>
+      <ul>
+        <li>Anticorpos IgM aparecem → leptospiras desaparecem da sangue</li>
+        <li class="star">TRÍADE DE WEIL:</li>
+        <li class="star">→ Icterícia (hepatite)</li>
+        <li class="star">→ Insuficiência renal aguda (IRA)</li>
+        <li class="star">→ Hemorragia (pulmonar, digestiva)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 14 TREPONEMA ══ -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <div class="section-number">14</div>
+    <div class="section-title" style="color:var(--treponema); border-color:var(--treponema)">Treponema pallidum — Fases da Sífilis</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--treponema)">Morfologia</h3>
+      <ul>
+        <li>Espiroqueta helicoidal fina (6–20 µm)</li>
+        <li>NÃO se cora pelo Gram (atípico)</li>
+        <li class="star">Diagnóstico direto: microscopia campo oscuro</li>
+        <li>Não cultivável in vitro; anaeróbio facultativo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--treponema)">Sífilis Primária (3 semanas)</h3>
+      <ul>
+        <li class="star">Cancro DURO: úlcera indolor, base limpa, bordas induradas</li>
+        <li class="star">Adenopatia inguinal INDOLOR, não supurativa</li>
+        <li>Cura espontânea 3–6 semanas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--treponema)">Sífilis Secundária (6–8 semanas)</h3>
+      <ul>
+        <li class="star">Exantema maculopapular: PALMAS e PLANTAS</li>
+        <li>Condilomata lata (lesões planas genitais)</li>
+        <li>Placas mucosas orais, alopécia 'apolillada'</li>
+        <li>Linfadenopatia generalizada</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--treponema)">Sífilis Terciária / Latente</h3>
+      <ul>
+        <li class="star">Latente: sorologia + sem sintomas</li>
+        <li>Terciária: gomas, neurossífilis (tabes), aneurisma aórtico</li>
+        <li class="star">Tratamento: Penicilina G benzatínica 2,4 MUI IM</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 15 COMPARATIVO DST ══ -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <div class="section-number">15</div>
+    <div class="section-title" style="color:var(--comparativo); border-color:var(--comparativo)">Comparativo: DST Ulcerativas Bacterianas</div>
+  </div>
+  <div class="cards">
+    <div class="card card-full">
+      <h3 style="color:var(--comparativo)">Tabela Comparativa ★</h3>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th style="color:var(--salmon)">Cancróide (H. ducreyi)</th>
+            <th style="color:var(--treponema)">Sífilis primária (T. pallidum)</th>
+            <th style="color:var(--klebsi)">Donovanose (K. granulomatis)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">Dor</td>
+            <td><span class="tag" style="background:rgba(255,107,53,0.15);color:var(--salmon)">DOLOROSA ★</span></td>
+            <td><span class="tag" style="background:rgba(251,113,133,0.15);color:var(--treponema)">INDOLORA ★</span></td>
+            <td><span class="tag" style="background:rgba(224,64,251,0.15);color:var(--klebsi)">INDOLORA ★</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Aspecto úlcera</td>
+            <td>Bordas irregulares, fundo sujo</td>
+            <td>Bordas induradas, base limpa</td>
+            <td>Granulomatosa, 'carne crua'</td>
+          </tr>
+          <tr>
+            <td class="row-label">Adenopatia</td>
+            <td>Inguinal DOLOROSA (bubão)</td>
+            <td>Inguinal indolora</td>
+            <td><span class="tag" style="background:rgba(224,64,251,0.15);color:var(--klebsi)">AUSENTE ★</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Família bacteriana</td>
+            <td>Pasteurellaceae</td>
+            <td>Espiroqueta</td>
+            <td>Enterobacteriaceae</td>
+          </tr>
+          <tr>
+            <td class="row-label">Tratamento</td>
+            <td>Azitromicina 1g dose única</td>
+            <td>Penicilina G benzatínica 2,4 MUI</td>
+            <td>Azitromicina semanal ×3+</td>
+          </tr>
+          <tr>
+            <td class="row-label">Diagnóstico direto</td>
+            <td>Frotis ('banco de peixes')</td>
+            <td>Campo oscuro</td>
+            <td>Corpos de Donovan (biópsia)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 16 PROTEUS ══ -->
+<div class="section" id="s16">
+  <div class="section-header">
+    <div class="section-number">16</div>
+    <div class="section-title" style="color:var(--proteus); border-color:var(--proteus)">Proteus mirabilis — Características e Diferencial</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--proteus)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo</li>
+        <li class="star">Motilidade em 'enxame' (swarming)</li>
+        <li>Muito móvel: flagelos peritríqueos</li>
+        <li>Urease-positivo ★ — alcaliniza a urina</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--proteus)">Alcalinização e Litiase</h3>
+      <ul>
+        <li>Urease → ureia → NH₃ + CO₂</li>
+        <li class="star">Urina pH >8,0</li>
+        <li>Fosfato amônico-magnésico = ESTRUVITA</li>
+        <li>Cálculos coraliformes → pielonefrite obstrutiva</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--proteus)">ITU: Proteus vs E. coli</h3>
+      <ul>
+        <li class="star">Proteus: pH urina >8,0 + cristais estruvita</li>
+        <li>E. coli: pH urina &lt;6,0, sem estruvita</li>
+        <li>Ambos: nitritos positivos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--proteus)">Cistite vs Pielonefrite</h3>
+      <ul>
+        <li>Cistite: disúria + polaciúria + urgência + dor suprapúbica SEM febre</li>
+        <li>Pielonefrite: febre alta + calafrios + dor lombar + náuseas</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 17 LEGIONELLA ══ -->
+<div class="section" id="s17">
+  <div class="section-header">
+    <div class="section-number">17</div>
+    <div class="section-title" style="color:var(--legion); border-color:var(--legion)">Legionella — Doença do Legionário vs Febre de Pontiac</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--legion)">Doença do Legionário (grave)</h3>
+      <ul>
+        <li>Pneumonia grave, lobar ou multilobar</li>
+        <li>Febre alta (>40°C), calafrios, tosse seca</li>
+        <li class="star">DIARRÉIA: sinal diferencial importante</li>
+        <li>Confusão mental, cefaléia</li>
+        <li>Mortalidade 5–30% sem tratamento</li>
+        <li>REQUER antibióticos (macrolídeos/quinolonas)</li>
+        <li class="star">Antígeno urinário: test rápido diagnóstico</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--legion)">Febre de Pontiac (leve)</h3>
+      <ul>
+        <li>Febre, cefaléia, mialgia, calafrios</li>
+        <li class="star">SEM pneumonia</li>
+        <li>Duração: 2–5 dias</li>
+        <li>Cura espontânea</li>
+        <li class="star">NÃO requer antibióticos</li>
+        <li>Exposição: aerossóis (banheiras, spas, Torres de refrigeração)</li>
+        <li>Mesmo microrganismo, distinta manifestação</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 18 VAGINOSE ══ -->
+<div class="section" id="s18">
+  <div class="section-header">
+    <div class="section-number">18</div>
+    <div class="section-title" style="color:var(--vagino); border-color:var(--vagino)">Vaginose Bacteriana — Critérios de Amsel</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--star)">★ Critérios de Amsel (3 de 4)</h3>
+      <ul>
+        <li>1. Fluxo vaginal homogêneo grisáceo</li>
+        <li>2. pH vaginal >4,5 (normal: 3,8–4,2)</li>
+        <li>3. Test de aminas positivo com KOH (odor a peixe)</li>
+        <li class="star">4. Clue cells em frotis (células epiteliais cobertas de bacilos)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Clue Cells — o que são?</h3>
+      <ul>
+        <li>Células epiteliais COBERTAS de bacilos (G. vaginalis)</li>
+        <li>Bordas da célula irregulares/borradas</li>
+        <li>Mais do 20% clue cells = diagnóstico</li>
+        <li>Visualizadas em microscópio óptico direto</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Por que VAGINOSE e não VAGINITE?</h3>
+      <ul>
+        <li>NÃO há inflamação significativa</li>
+        <li>É um desequilíbrio da flora (disbiose)</li>
+        <li>Lactobacillus ↓ → Gardnerella e anaeróbios ↑</li>
+        <li>Vaginite = inflamação + leucócitos (candidíase, tricomoníase)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--vagino)">Tratamento</h3>
+      <ul>
+        <li class="star">1ª linha: METRONIDAZOL 500 mg 2×/dia × 7 dias</li>
+        <li>Alternativa: clindamicina creme 2% vaginal × 7 dias</li>
+        <li>Grávidas: metronidazol oral (todos os trimestres)</li>
+        <li>Parceiro: NÃO tratar rotineiramente</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 19 FUSOBACTERIUM ══ -->
+<div class="section" id="s19">
+  <div class="section-header">
+    <div class="section-number">19</div>
+    <div class="section-title" style="color:var(--fuso); border-color:var(--fuso)">Fusobacterium necrophorum — Síndrome de Lemierre</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--fuso)">Morfologia</h3>
+      <ul>
+        <li>Bacilo Gram-negativo anaeróbio</li>
+        <li>Fusóide (pontas afiadas)</li>
+        <li>F. necrophorum: mais virulento que F. nucleatum ★</li>
+        <li>Não esporulado</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--fuso)">Fisiopatologia — 4 Etapas</h3>
+      <ul>
+        <li>1. Faringite/amigdalite → invasão tissular</li>
+        <li class="star">2. Tromboflebite de veia jugular interna</li>
+        <li>3. Bacteremia → êmbolos sépticos</li>
+        <li>4. Foco metastático pulmonar (nódulos sépticos)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--fuso)">Quadro Clínico</h3>
+      <ul>
+        <li>Jovem adulto sano (15–30 anos)</li>
+        <li>Faringite + febre alta persistente</li>
+        <li>Dor/edema cervical lateral</li>
+        <li>Embolia pulmonar séptica (múltiplos nódulos)</li>
+        <li class="star">Hemocultivos: bacilo Gram-neg anaeróbio</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--fuso)">Tratamento</h3>
+      <ul>
+        <li>β-lactâmicos + metronidazol</li>
+        <li>Ampicilina-sulbactam / pip-tazobactam</li>
+        <li>Duração: 4–6 semanas mínimo</li>
+        <li>Anticoagulação: controvertida</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ 20 SERRATIA ══ -->
+<div class="section" id="s20">
+  <div class="section-header">
+    <div class="section-number">20</div>
+    <div class="section-title" style="color:var(--serratia); border-color:var(--serratia)">Serratia marcescens — Microbiologia e Diferencial de Pigmentos</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--serratia)">Morfologia e Pigmento</h3>
+      <ul>
+        <li>Bacilo Gram-negativo</li>
+        <li class="star">PRODIGIOSINA: pigmento VERMELHO (não azul-verde)</li>
+        <li>Pigmento depende da temperatura: 25°C (NÃO a 37°C)</li>
+        <li>Móvel, lactose-variável, oxidase-negativa</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Diferencial de Pigmentos</h3>
+      <ul>
+        <li class="star">Serratia marcescens: PRODIGIOSINA = VERMELHO</li>
+        <li class="star">Pseudomonas aeruginosa: PIOCIANINA = AZUL-VERDE</li>
+        <li>UDIV com colônias vermelhas em hemocultivo → Serratia</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--serratia)">Síndromes Clínicas</h3>
+      <ul>
+        <li>Pneumonia nosocomial (esputo rosado/rojizo)</li>
+        <li>ITU associada a cateter</li>
+        <li>Endocardite (UDIV): válvula tricúspide</li>
+        <li>Bacteremia relacionada a cateter central</li>
+        <li>Infecções de ferida cirúrgica</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--star)">★ Importante em Exame</h3>
+      <ul>
+        <li class="star">Pergunta armadilha: queimado com exsudato rosado → Serratia (prodigiosina)</li>
+        <li class="star">Queimado com exsudato AZUL-VERDE + odor dulçon → Pseudomonas (piocianina)</li>
+        <li>UDIV + hemocultivos + colônias rojas → Serratia (endocardite direita)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<footer>Bacteriologia Médica · 20 Patógenos · Resumo Completo · ★ = Alta frequência em provas</footer>
+
+</body>
+</html>
